@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Employee Management System</title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="container">
+
+            <div class="header-content">
+
+                <div>
+
+                    <h1>
+                        Employee Management System
+                    </h1>
+
+                    <p>
+                        DevOps CRUD Practice Project
+                    </p>
+
+                </div>
+
+
+                <div class="header-status">
+
+                    <span>
+                        API Status:
+                    </span>
+
+                    <span
+                        id="api-status"
+                        class="status"
+                    >
+                        Checking...
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="container">
+
+
+        <!-- ================= MESSAGE ================= -->
+
+        <div
+            id="message"
+            class="message"
+        ></div>
+
+
+        <!-- ================= EMPLOYEE FORM ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2 id="form-title">
+                        Add Employee
+                    </h2>
+
+                    <p id="form-description">
+                        Create a new employee record
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form id="employee-form">
+
+                <!-- Hidden ID used during UPDATE -->
+
+                <input
+                    type="hidden"
+                    id="employee-id"
+                >
+
+
+                <div class="form-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label for="name">
+                            Employee Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter employee name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter employee email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- ROLE -->
+
+                    <div class="form-group">
+
+                        <label for="role">
+                            Role
+                        </label>
+
+                        <input
+                            type="text"
+                            id="role"
+                            name="role"
+                            placeholder="Enter employee role"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- DEPARTMENT -->
+
+                    <div class="form-group">
+
+                        <label for="department">
+                            Department
+                        </label>
+
+                        <input
+                            type="text"
+                            id="department"
+                            name="department"
+                            placeholder="Enter department"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- SALARY -->
+
+                    <div class="form-group">
+
+                        <label for="salary">
+                            Salary
+                        </label>
+
+                        <input
+                            type="number"
+                            id="salary"
+                            name="salary"
+                            placeholder="Enter salary"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- FORM BUTTONS -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        id="submit-button"
+                        class="btn btn-primary"
+                    >
+                        Add Employee
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="cancel-button"
+                        class="btn btn-secondary hidden"
+                    >
+                        Cancel
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= EMPLOYEE TABLE ================= -->
+
+        <section class="card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Employee List
+                    </h2>
+
+                    <p>
+                        Manage employee records
+                    </p>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Total Employees:
+                    </span>
+
+                    <strong id="employee-count">
+                        0
+                    </strong>
+
+                    <button
+                        type="button"
+                        id="refresh-button"
+                        class="btn btn-secondary"
+                    >
+                        Refresh
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="employee-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Name</th>
+
+                            <th>Email</th>
+
+                            <th>Role</th>
+
+                            <th>Department</th>
+
+                            <th>Salary</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="employee-table-body">
+
+                        <tr>
+
+                            <td
+                                colspan="7"
+                                class="empty-message"
+                            >
+                                No employees found.
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CRUD API INFO ================= -->
+
+        <section class="card api-info">
+
+            <h2>
+                CRUD Operations
+            </h2>
+
+
+            <div class="api-grid">
+
+
+                <div class="api-item">
+
+                    <span class="method post">
+                        POST
+                    </span>
+
+                    <span>
+                        Create Employee
+                    </span>
+
+                </div>
+
+
+                <div class="api-item">
+
+                    <span class="method get">
+                        GET
+                    </span>
+
+                    <span>
+                        Read Employees
+                    </span>
+
+                </div>
+
+
+                <div class="api-item">
+
+                    <span class="method put">
+                        PUT
+                    </span>
+
+                    <span>
+                        Update Employee
+                    </span>
+
+                </div>
+
+
+                <div class="api-item">
+
+                    <span class="method delete">
+                        DELETE
+                    </span>
+
+                    <span>
+                        Delete Employee
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,488 @@
+/* =========================================
+   Employee CRUD - DevOps Practice Project
+========================================= */
+
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f4f6;
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    background: #1f2937;
+    color: white;
+
+    padding: 24px 28px;
+
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+.header h1 {
+    font-size: 27px;
+    margin-bottom: 6px;
+}
+
+.header p {
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   STATUS BAR
+========================================= */
+
+.status-bar {
+    background: white;
+
+    padding: 14px 20px;
+
+    border-radius: 8px;
+
+    margin-bottom: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    font-size: 14px;
+}
+
+.status-label {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.status {
+    font-weight: bold;
+}
+
+.status.online {
+    color: #16a34a;
+}
+
+.status.offline {
+    color: #dc2626;
+}
+
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.message {
+    display: none;
+
+    padding: 13px 16px;
+
+    border-radius: 6px;
+
+    margin-bottom: 20px;
+
+    font-size: 14px;
+}
+
+.message.success {
+    display: block;
+
+    background: #dcfce7;
+    color: #166534;
+}
+
+.message.error {
+    display: block;
+
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* =========================================
+   CARD
+========================================= */
+
+.card {
+    background: white;
+
+    border-radius: 10px;
+
+    padding: 25px;
+
+    margin-bottom: 22px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+    margin-bottom: 22px;
+}
+
+.card-header h2 {
+    font-size: 21px;
+
+    margin-bottom: 5px;
+}
+
+.card-header p {
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+
+/* =========================================
+   FORM BUTTONS
+========================================= */
+
+.form-actions {
+    margin-top: 22px;
+
+    display: flex;
+
+    gap: 10px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn {
+    border: none;
+
+    padding: 10px 17px;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-primary {
+    background: #2563eb;
+
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #6b7280;
+
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #4b5563;
+}
+
+.btn-edit {
+    background: #f59e0b;
+
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #d97706;
+}
+
+.btn-delete {
+    background: #dc2626;
+
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+}
+
+.btn-view {
+    background: #0891b2;
+
+    color: white;
+}
+
+.btn-view:hover {
+    background: #0e7490;
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* =========================================
+   TABLE
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.employee-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 850px;
+}
+
+.employee-table th,
+.employee-table td {
+    padding: 13px 12px;
+
+    text-align: left;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    font-size: 14px;
+}
+
+.employee-table th {
+    background: #f9fafb;
+
+    color: #374151;
+
+    font-weight: bold;
+}
+
+.employee-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.action-buttons {
+    display: flex;
+
+    gap: 6px;
+
+    flex-wrap: wrap;
+}
+
+.action-buttons .btn {
+    padding: 7px 11px;
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   EMPTY TABLE
+========================================= */
+
+.empty-message {
+    text-align: center !important;
+
+    padding: 30px !important;
+
+    color: #6b7280;
+}
+
+
+/* =========================================
+   CRUD API INFORMATION
+========================================= */
+
+.api-info h2 {
+    font-size: 20px;
+
+    margin-bottom: 18px;
+}
+
+.api-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+}
+
+.api-item {
+    padding: 15px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 7px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    font-size: 13px;
+}
+
+.method {
+    width: fit-content;
+
+    padding: 5px 9px;
+
+    border-radius: 4px;
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+.method.post {
+    background: #16a34a;
+}
+
+.method.get {
+    background: #2563eb;
+}
+
+.method.put {
+    background: #f59e0b;
+}
+
+.method.delete {
+    background: #dc2626;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .api-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 95%;
+
+        margin: 20px auto;
+    }
+
+    .header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+    }
+
+    .status-bar {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 10px;
+    }
+
+    .api-grid {
+        grid-template-columns: 1fr;
+    }
+}
